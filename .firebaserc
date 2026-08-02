@@ -1,0 +1,15 @@
+{
+  "projects": {
+    "default": "hondasystem-c4abd"
+  },
+  "targets": {
+    "hondasystem-c4abd": {
+      "hosting": {
+        "default": [
+          "hondasystem"
+        ]
+      }
+    }
+  },
+  "etags": {}
+}

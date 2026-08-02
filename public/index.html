@@ -1,0 +1,2745 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Honda Ultimate System | 2026</title>
+    <link rel="icon" href="/favicon.ico?v=2">
+    <link rel="shortcut icon" href="/favicon.ico?v=2">
+    <link rel="apple-touch-icon" href="/favicon.ico?v=2">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <div id="notification-box"></div>
+
+    <div id="auth-section" class="auth-wrapper" style="display:none;">
+        <div id="login-card" class="auth-card active">
+           <div class="auth-header">
+
+    <div class="auth-logo">
+    <img src="logo.png" alt="Honda Ultimate System">
+</div>
+
+    <h2 id="txt-login-title">تسجيل الدخول</h2>
+    <p id="txt-login-sub">الرجاء إدخال بيانات حسابك الموثق للدخول</p>
+
+</div>
+            <div style="display:flex; flex-direction:column; gap:20px;">
+                <div class="field">
+                    <label id="lbl-login-email">البريد الإلكتروني</label>
+                    <input type="email" id="login-email" placeholder="example@email.com" autocomplete="email">
+                </div>
+                <div class="field">
+                    <label id="lbl-login-pass">كلمة السر</label>
+                    <input type="password" id="login-pass" placeholder="••••••••">
+                    <small style="color:#ef4444; margin-top:5px; cursor:pointer; font-weight:700;"
+                        id="btn-forget-password">هل نسيت كلمة السر؟</small>
+                </div>
+                <button class="btn btn-primary" id="btn-submit-login">تسجيل الدخول</button>
+                <div class="auth-footer-link" id="go-to-register">ليس لديك حساب؟ إنشاء حساب جديد</div>
+            </div>
+        </div>
+
+
+
+
+
+        <div id="register-card" class="auth-card">
+            <div class="auth-header">
+                <h2 id="txt-reg-title">إنشاء حساب جديد</h2>
+                <p id="txt-reg-sub">سجل بيانات محلك الآن للانضمام إلى النظام</p>
+            </div>
+            <div style="display:flex; flex-direction:column; gap:15px;">
+                <div class="field">
+                    <label id="lbl-reg-phone">رقم الموبايل</label>
+                    <div style="display:flex; gap:10px;">
+                        <input type="text" id="reg-phone" placeholder="01xxxxxxxxx" style="flex:1;" maxlength="11">
+
+                    </div>
+                </div>
+
+                <div class="field">
+                    <label id="lbl-reg-email">البريد الإلكتروني</label>
+
+                    <input type="email" id="reg-email" placeholder="example@email.com" autocomplete="email">
+                </div>
+
+
+                <div class="field">
+                    <label id="lbl-reg-name">اسم صاحب الحساب</label>
+                    <input type="text" id="reg-name" placeholder="الاسم الثلاثي">
+                </div>
+                <div class="field">
+                    <label id="lbl-reg-store">اسم المحل / المتجر</label>
+                    <input type="text" id="reg-store" placeholder="مثال: هوندا ستور">
+                </div>
+                <div class="field">
+                    <label id="lbl-reg-gov">المحافظة</label>
+                    <select id="reg-gov">
+                       <option value="" id="opt-select-gov">اختر المحافظة...</option>
+                        <option value="أسيوط">أسيوط</option>
+                        <option value="القاهرة">القاهرة</option>
+                        <option value="الإسكندرية">الإسكندرية</option>
+                        <option value="الجيزة">الجيزة</option>
+                        <option value="القليوبية">القليوبية</option>
+                        <option value="الدقهلية">الدقهلية</option>
+                        <option value="الغربية">الغربية</option>
+                        <option value="المنوفية">المنوفية</option>
+                        <option value="الشرقية">الشرقية</option>
+                        <option value="البحيرة">البحيرة</option>
+                        <option value="كفر الشيخ">كفر الشيخ</option>
+                        <option value="دمياط">دمياط</option>
+                        <option value="بورسعيد">بورسعيد</option>
+                        <option value="الإسماعيلية">الإسماعيلية</option>
+                        <option value="السويس">السويس</option>
+                        <option value="شمال سيناء">شمال سيناء</option>
+                        <option value="جنوب سيناء">جنوب سيناء</option>
+                        <option value="بني سويف">بني سويف</option>
+                        <option value="الفيوم">الفيوم</option>
+                        <option value="المنيا">المنيا</option>
+                        <option value="سوهاج">سوهاج</option>
+                        <option value="قنا">قنا</option>
+                        <option value="الأقصر">الأقصر</option>
+                        <option value="أسوان">أسوان</option>
+                        <option value="البحر الأحمر">البحر الأحمر</option>
+                        <option value="الوادي الجديد">الوادي الجديد</option>
+                        <option value="مطروح">مطروح</option>
+                    </select>
+                </div>
+                <div class="field" id="city-field" style="display:none;">
+                    <label id="lbl-reg-city">المدينة / المركز</label>
+                    <input type="text" id="reg-city" placeholder="مثال: ديروط">
+                </div>
+                <div class="field">
+                    <label id="lbl-reg-pass">كلمة السر (ممنوع عربي)</label>
+                    <input type="password" id="reg-pass" placeholder="حروف إنجليزية، أرقام، ورموز فقط">
+                </div>
+                <button class="btn btn-primary" id="btn-submit-register">تسجيل الحساب</button>
+                <div class="auth-footer-link" id="go-to-login">لديك حساب بالفعل؟ تسجيل الدخول</div>
+            </div>
+        </div>
+    </div>
+
+<aside class="honda-sidebar" style="display:none;">
+            <div class="sidebar-header">
+           
+            
+           <h1 id="sidebar-app-name"></h1>
+<small style="color: #64748b" id="sidebar-app-sub"></small>
+        </div>
+        <nav class="nav-menu">
+           <div class="nav-item" data-page="home-page" id="nav-home">
+    🏠 الصفحة الرئيسية
+</div>
+
+<div class="nav-item" data-page="inventory-page" id="nav-inv">
+    📦 قسم البيع والشراء
+</div>
+
+<div class="nav-item" data-page="maintenance-page" id="nav-maint">
+    🛠️ الصيانة
+</div>
+
+<div class="nav-item" data-page="search-page" id="nav-search">
+    🔍 البحث
+</div>
+
+<div class="nav-item" data-page="history-page" id="nav-history">
+    📜 التاريخ والعمليات
+</div>
+
+<div class="nav-item" data-page="expenses-page" id="nav-expenses">
+    💸 المصروفات
+</div>
+
+<div class="nav-item" data-page="finance-page" id="nav-finance">
+    📊 التقارير المالية
+</div>
+
+<div class="nav-item" data-page="settings-page" id="nav-settings">
+    ⚙️ الإعدادات
+</div>
+        </nav>
+    </aside>
+
+<main class="honda-main-wrapper" id="main-app" style="display:none;">   
+    
+    
+    <header class="top-navbar">
+            <button id="mobile-menu-btn" class="mobile-menu-btn">☰</button>
+            <h2 id="active-title">لوحة التحكم</h2>
+            <div style="display: flex; align-items: center; gap: 20px;">
+               <div id="digital-clock"
+style="font-weight:700; background:#f1f5f9; color:#0f172a; padding:10px 20px; border-radius:30px;">
+                    00:00:00</div>
+                <button class="btn-action btn-del" id="btn-logout" style="padding: 8px 15px; border-radius: 20px;">تسجيل
+                    الخروج</button>
+            </div>
+        </header>
+
+        <div class="content-scroller">
+
+            <div id="home-page" class="page-container">
+                <div class="stats-row">
+                    <div class="stat-card">
+                        <h4 id="stat-title-1">الأجهزة المعروضة</h4>
+                        <div class="value" id="stat-inv">0</div>
+                    </div>
+                    <div class="stat-card">
+                        <h4 id="stat-title-2">إجمالي الإيرادات</h4>
+                        <div class="value" id="stat-revenue">0 ج.م</div>
+                    </div>
+                    <div class="stat-card">
+                        <h4 id="stat-title-3">صافي الأرباح</h4>
+                        <div class="value" id="stat-profit" style="color:var(--honda-success);">0 ج.م</div>
+                    </div>
+
+
+
+
+                    <div class="stat-card">
+                        <h4 id="stat-title-4">أجهزة الصيانة</h4>
+                        <div class="value" id="stat-maint">0</div>
+                    </div>
+                    <div class="stat-card">
+                        <h4 id="stat-title-5">مبيعات اليوم</h4>
+                        <div class="value" id="stat-sales-today">0</div>
+                    </div>
+                </div>
+                <div class="honda-card">
+                    <div class="form-title" id="lbl-recent-actions">أحدث العمليات </div>
+                    <div class="table-responsive">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th id="th-h1">التاريخ والوقت</th>
+                                    <th id="th-h2">العملية</th>
+                                    <th id="th-h3">التفاصيل</th>
+                                    <th id="th-h4">المسؤول</th>
+                                </tr>
+                            </thead>
+                            <tbody id="home-logs-table"></tbody>
+                        </table>
+                    </div>
+
+                    <div id="home-logs-mobile-cards" class="mobile-cards"></div>
+                </div>
+            </div>
+
+            <div id="inventory-page" class="page-container">
+                <div class="honda-card">
+                    <div class="form-title" id="lbl-add-device">إضافة جهاز جديد للعرض</div>
+                    <div class="input-grid">
+                        <div class="field">
+                            <label id="lbl-model-name">اسم الجهاز</label>
+                            <input type="text" id="inv-name" placeholder="iPhone 15 Pro Max">
+                        </div>
+                        <div class="field">
+                            <label id="lbl-imei-num">IMEI / السريال</label>
+                            <input type="text" id="inv-imei" maxlength="15" placeholder="أدخل 15 رقماً">
+                        </div>
+                        <div class="field">
+                            <label id="lbl-price-view">سعر البيع</label>
+                            <input type="number" id="inv-price" placeholder="0.00">
+                        </div>
+                        <div class="field">
+                            <label id="lbl-cost-view">سعر الجهاز الاصلي</label>
+                            <input type="number" id="inv-cost-price" placeholder="0.00">
+                        </div>
+                        <div class="field">
+                            <label id="lbl-condition-view">الحالة</label>
+                            <select id="inv-status">
+    <option id="status-new">جديد</option>
+    <option id="status-used">مستعمل</option>
+</select>
+                        </div>
+
+                        <div class="field">
+<label id="lbl-warranty">مدة الضمان</label>
+   <select id="inv-warranty">
+    <option value="0" id="war-0">بدون ضمان</option>
+    <option value="7" id="war-7">7 أيام</option>
+    <option value="15" id="war-15">15 يوم</option>
+    <option value="30" id="war-30">30 يوم</option>
+    <option value="90" id="war-90">3 شهور</option>
+    <option value="180" id="war-180">6 شهور</option>
+    <option value="365" id="war-365">سنة</option>
+</select>
+</div>
+                    </div>
+                    <div style="margin-top: 30px;">
+                        <button class="btn btn-primary" id="btn-add-inv">حفظ في الأجهزة المعروضة</button>
+                    </div>
+                </div>
+                <div class="honda-card">
+                    <div class="form-title" id="lbl-current-devices">الأجهزة المعروضة حالياً</div>
+                    <div class="table-responsive">
+                        <table>
+                            <thead>
+                                <tr>
+                                  <th id="th-inv-code">كود الجهاز</th>
+<th id="th-inv-name">الجهاز</th>
+<th id="th-inv-imei">IMEI / السريال</th>
+<th id="th-inv-price">السعر</th>
+<th id="th-inv-profit">المكسب</th>
+<th id="th-inv-status">الحالة</th>
+<th id="th-inv-war">الضمان</th>
+<th id="th-inv-sale">حالة البيع</th>
+<th id="th-inv-actions">إجراءات</th>
+                                </tr>
+                            </thead>
+                            <tbody id="inventory-table-body"></tbody>
+                        </table>
+                    </div>
+                    <div id="inventory-mobile-cards" class="mobile-cards"></div>
+                </div>
+            </div>
+
+            <div id="maintenance-page" class="page-container">
+                <div class="honda-card">
+                    <div class="form-title" id="lbl-maint-reg">تسجيل صيانة</div>
+                   <div class="field">
+    <label id="lbl-client">اسم العميل</label>
+    <input type="text" id="m-client">
+</div>
+
+<div class="field">
+    <label id="lbl-device">الجهاز</label>
+    <input type="text" id="m-device" placeholder="Samsung S23">
+</div>
+
+<div class="field">
+    <label id="lbl-fault">العطل</label>
+    <input type="text" id="m-fault">
+</div>
+
+<div class="field">
+    <label id="lbl-total-cost">التكلفة الإجمالية للتصليح</label>
+    <input type="number" id="m-cost">
+</div>
+
+<div class="field">
+    <label id="lbl-part-cost">تكلفة قطع الغيار (اختياري)</label>
+    <input type="number" id="m-part-cost" value="0">
+</div>
+                    <button class="btn btn-primary" style="margin-top: 25px;" id="btn-add-maint">تسجيل طلب
+                        الصيانة</button>
+                </div>
+                <div class="honda-card">
+                    <div class="form-title" id="lbl-maint-list">ورشة الصيانة</div>
+                    <div class="table-responsive">
+                        <table>
+                         <thead>
+<tr>
+    <th id="th-maint-code">كود الصيانة</th>
+    <th id="th-maint-client">العميل</th>
+    <th id="th-maint-device">الجهاز</th>
+     <th id="th-maint-fault">العطل</th>
+     <th id="th-maint-cost">التكلفة</th>
+    <th>المكسب</th>
+    <th id="th-maint-status">الحالة</th>
+    <th id="th-maint-actions">إجراءات</th>
+</tr>
+</thead>
+                            <tbody id="maintenance-table-body"></tbody>
+                        </table>
+                    </div>
+
+                    <div id="maintenance-mobile-cards" class="mobile-cards"></div>
+                </div>
+            </div>
+
+            <div id="search-page" class="page-container">
+                <div class="honda-card">
+                    <div class="form-title" id="lbl-smart-search">البحث عن الأجهزة والطلبات</div>
+                    <div class="field" style="max-width: 600px; margin-bottom: 30px;">
+                       <label id="lbl-search-input">
+ابحث بـ (الكود المكون من 4 أرقام، الاسم، أو السريال IMEI)
+</label>
+                        <input type="text" id="search-input" placeholder="اكتب للبحث الفوري المخصص...">
+                    </div>
+                    <div class="table-responsive">
+                        <table>
+                          <thead>
+<tr>
+    <th id="th-search-type">النوع</th>
+    <th id="th-search-code">المعرف / الكود</th>
+    <th id="th-search-details">الاسم / التفاصيل</th>
+    <th id="th-search-price">السعر / التكلفة</th>
+    <th id="th-search-status">الحالة</th>
+</tr>
+</thead>
+                            <tbody id="search-results-body"></tbody>
+                        </table>
+                    </div>
+                    <div id="search-mobile-cards" class="mobile-cards"></div>
+                </div>
+            </div>
+
+            <div id="history-page" class="page-container">
+                <div class="honda-card">
+                    <div class="form-title" id="lbl-archive-title">سجل المعاملات</div>
+                    <div class="table-responsive">
+                        <table>
+                           <thead>
+<tr>
+    <th id="th-history-date">التاريخ واليوم</th>
+    <th id="th-history-type">نوع الحركة</th>
+    <th id="th-history-details">التفاصيل الشاملة (الاسم | السريال | السعر)</th>
+    <th id="th-history-user">المسؤول</th>
+</tr>
+</thead>
+                            <tbody id="history-table-body"></tbody>
+                        </table>
+                    </div>
+                    <div id="history-mobile-cards" class="mobile-cards"></div>
+                </div>
+            </div>
+
+            <div id="finance-page" class="page-container">
+                <div class="honda-card">
+                    <div class="form-title" id="lbl-finance-title">التقارير المالية والمكاسب الكلية</div>
+                    <div class="stats-row">
+                        <div class="stat-card" style="border-right: 5px solid #3b82f6;">
+                            <h4 id="lbl-fin-1">قيمة البضاعة المعروضة حالياً</h4>
+                            <div class="value" id="fin-inv-value">0 ج.م</div>
+                        </div>
+                       
+                        <div class="stat-card" style="border-right: 5px solid #f59e0b;">
+                            <h4 id="lbl-fin-3">صافي مكاسب قسم الصيانة</h4>
+                            <div class="value" id="fin-maint-profit">0 ج.م</div>
+                        </div>
+
+
+
+                        <div class="stat-card" style="border-right: 5px solid #ef4444;">
+    <h4 id="lbl-fin-4">صافي أرباح الشهر</h4>
+    <div class="value" id="fin-month-profit">0 ج.م</div>
+</div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="settings-page" class="page-container">
+                <div class="honda-card">
+                    <div class="form-title" id="lbl-settings-main">🗑️ ضبط المصنع</div>
+<div class="settings-card">                        
+
+
+                   <div class="field" style="width:100%; max-width:400px;">
+                      <label id="lbl-reset-pass">تأكيد كلمة السر لتنفيذ ضبط المصنع</label>
+                       <input
+    id="factory-reset-password"
+    type="password"
+    placeholder="أدخل كلمة مرورك للحماية">
+    </div>
+                    </div>
+                <p class="factory-warning">
+⚠️ <strong>تحذير</strong><br><br>
+
+سيؤدي ضبط المصنع إلى حذف جميع الأجهزة
+والمبيعات والصيانة والمصروفات
+وسجل العمليات نهائيًا.<br><br>
+
+لن يتم حذف حسابك،
+ويمكنك تسجيل الدخول مرة أخرى.
+</p>
+<button
+    id="btn-factory-reset"
+    class="btn btn-danger">
+    🗑 ضبط المصنع الشامل
+</button>
+                    <button class="btn btn-danger" id="btn-mobile-logout">
+                     تسجيل الخروج   
+                    </button>
+                 
+                </div>
+            </div>
+
+            <div id="expenses-page" class="page-container">
+
+                <div class="honda-card">
+
+                    <div class="form-title" id="lbl-expense-title">
+💸 إدارة المصروفات
+</div>
+
+                    <div class="field">
+
+                        <label id="lbl-expense-amount">المبلغ</label>
+
+                        <input id="expense-amount" type="number" placeholder="أدخل مبلغ المصروف">
+
+                    </div>
+
+                    <div class="field">
+
+                        <label id="lbl-expense-category">نوع المصروف</label>
+
+                        <select id="expense-category">
+
+                         <option id="exp-rent">إيجار</option>
+<option id="exp-salary">مرتبات</option>
+<option id="exp-electric">كهرباء</option>
+<option id="exp-internet">إنترنت</option>
+<option id="exp-water">مياه</option>
+<option id="exp-maintenance">صيانة</option>
+<option id="exp-transport">مواصلات</option>
+<option id="exp-other">أخرى</option>
+
+                        </select>
+
+                    </div>
+
+                    <div class="field">
+
+                        <label id="lbl-expense-note">ملاحظات</label>
+
+                        <textarea id="expense-note" placeholder="اكتب ملاحظة">
+            </textarea>
+
+                        <div style="margin-top:24px">
+                            <button class="btn btn-danger" id="btn-add-expense">
+                                إضافة مصروف
+                            </button>
+                        </div>
+
+                        <div class="honda-card" style="margin-top:20px;">
+
+                          <div class="form-title" id="lbl-expense-history">
+📋 سجل المصروفات
+</div>
+
+                            <div class="table-responsive">
+    <table class="honda-table">
+
+                                <thead>
+
+                                    <tr>
+
+                                       <th id="th-exp-date">التاريخ</th>
+<th id="th-exp-type">النوع</th>
+<th id="th-exp-amount">المبلغ</th>
+<th id="th-exp-note">ملاحظات</th>
+<th id="th-exp-actions">إجراءات</th>
+
+                                    </tr>
+
+                                </thead>
+
+                                <tbody id="expenses-table-body">
+
+                                </tbody>
+
+                          </table>
+</div>
+
+<div id="expenses-mobile-cards" class="mobile-cards"></div>
+
+                        </div>
+
+                                </div>
+
+                </div>
+
+
+
+
+    </main>
+
+
+<button id="support-btn" class="support-float">
+    💬
+</button>
+
+
+    <script>
+
+
+
+
+
+
+
+
+
+
+
+
+        class HondaSystem {
+            constructor() {
+
+
+
+
+
+                this.initializeData();
+                this.cacheDOM();
+                this.bindAuthEvents();
+                this.bindEvents();
+                this.startServices();
+              
+                this.deleteType = null;
+this.currentDeleteIndex = null;
+this.dom.invWarranty = document.getElementById("inv-warranty");
+            }
+          
+
+            initializeData() {
+
+                this.data = {
+                    inventory: [],
+                    maintenance: [],
+                    sales: [],
+                    expenses: [],
+                    customers: [],
+                    logs: [],
+                    settings: {
+                       
+                        theme: "dark"
+                    },
+                    currentUser: null
+                };
+            }
+
+
+
+
+
+
+
+
+          
+
+
+
+           
+
+
+            cacheDOM() {
+                this.dom = {
+                    navItems: document.querySelectorAll('.nav-item'),
+                    pages: document.querySelectorAll('.page-container'),
+                    clock: document.getElementById('digital-clock'),
+
+                    invName: document.getElementById('inv-name'),
+                    invImei: document.getElementById('inv-imei'),
+                    invPrice: document.getElementById('inv-price'),
+                    invCostPrice: document.getElementById('inv-cost-price'),
+                    invStatus: document.getElementById('inv-status'),
+                    btnAddInv: document.getElementById('btn-add-inv'),
+                    invTable: document.getElementById('inventory-table-body'),
+
+                    mClient: document.getElementById('m-client'),
+                    mDevice: document.getElementById('m-device'),
+                    mFault: document.getElementById('m-fault'),
+                    mCost: document.getElementById('m-cost'),
+                    mPartCost: document.getElementById('m-part-cost'),
+                    btnAddMaint: document.getElementById('btn-add-maint'),
+                    maintTable: document.getElementById('maintenance-table-body'),
+
+                    statInv: document.getElementById('stat-inv'),
+                    statRevenue: document.getElementById('stat-revenue'),
+                    statProfit: document.getElementById('stat-profit'),
+                    statMaint: document.getElementById('stat-maint'),
+                    statSalesToday: document.getElementById('stat-sales-today'),
+                    logsTable: document.getElementById('home-logs-table'),
+
+                    searchInput: document.getElementById('search-input'),
+                    searchResults: document.getElementById('search-results-body'),
+                    historyTable: document.getElementById('history-table-body'),
+                    finInvValue: document.getElementById('fin-inv-value'),
+                    finMaintProfit: document.getElementById('fin-maint-profit'),
+                    finMonthProfit: document.getElementById('fin-month-profit'),
+
+                    btnAddExpense: document.getElementById("btn-add-expense"),
+                    expenseAmount: document.getElementById("expense-amount"),
+                    expenseCategory: document.getElementById("expense-category"),
+                    expenseNote: document.getElementById("expense-note"),
+                    expensesTable: document.getElementById("expenses-table-body"),
+                };
+            }
+
+            bindAuthEvents() {
+                const regPhone = document.getElementById('reg-phone');
+
+                // منع الحروف والرموز نهائياً وقبول أرقام إنجليزية فقط في خانات الموبايل
+
+                if (regPhone) {
+                    regPhone.addEventListener('input', (e) => {
+                        e.target.value = e.target.value.replace(/[^0-9]/g, "");
+                    });
+                }
+
+                // منطق نسيت كلمة السر الذكي بـ حلين
+              const btnForget = document.getElementById("btn-forget-password");
+
+const forgotModal = document.getElementById("forgot-modal");
+const forgotEmail = document.getElementById("forgot-email");
+const sendResetBtn = document.getElementById("btn-send-reset");
+const closeForgotBtn = document.getElementById("btn-cancel-reset");
+
+btnForget.addEventListener("click", () => {
+    forgotEmail.value = document.getElementById("login-email").value;
+    forgotModal.style.display = "flex";
+});
+
+closeForgotBtn.addEventListener("click", () => {
+    forgotModal.style.display = "none";
+});
+
+sendResetBtn.addEventListener("click", async () => {
+
+    const email = forgotEmail.value.trim();
+
+    if (!email) {
+        this.notify("يرجى إدخال البريد الإلكتروني.", "warning");
+        return;
+    }
+
+    try {
+
+        await window.firebase.sendPasswordResetEmail(
+            window.firebase.auth,
+            email
+        );
+
+        this.notify(
+            "تم إرسال رابط إعادة تعيين كلمة المرور إلى بريدك الإلكتروني.",
+            "success"
+        );
+
+        forgotModal.style.display = "none";
+
+    } catch (error) {
+
+        if (error.code === "auth/user-not-found") {
+
+            this.notify(
+                "هذا البريد الإلكتروني غير مسجل.",
+                "danger"
+            );
+
+        } else if (error.code === "auth/invalid-email") {
+
+            this.notify(
+                "البريد الإلكتروني غير صحيح.",
+                "warning"
+            );
+
+        } else {
+
+            this.notify(
+                "حدث خطأ، حاول مرة أخرى.",
+                "danger"
+            );
+
+          
+        }
+
+    }
+
+});
+
+
+
+
+
+                // التنقل السلس بين الكروت
+                document.getElementById('go-to-register').addEventListener('click', () => {
+                    document.getElementById('login-card').classList.remove('active');
+                    document.getElementById('register-card').classList.add('active');
+                });
+                document.getElementById('go-to-login').addEventListener('click', () => {
+                    document.getElementById('register-card').classList.remove('active');
+                    document.getElementById('login-card').classList.add('active');
+                });
+
+
+
+                document
+.getElementById("btn-submit-register")
+.addEventListener("click", async (e) => {
+
+    e.preventDefault();
+    e.stopPropagation();
+
+    const btn = e.currentTarget;
+
+    if (btn.disabled) return;
+
+    btn.disabled = true;
+
+    try {
+        await this.handleRegister();
+    } finally {
+        btn.disabled = false;
+    }
+
+});
+              document.getElementById("btn-submit-login")
+.addEventListener("click", async (e) => {
+
+    e.preventDefault();
+    e.stopPropagation();
+
+    const btn = e.currentTarget;
+
+    if (btn.disabled) return;
+
+    btn.disabled = true;
+
+    try {
+        await this.handleLogin();
+    } finally {
+        btn.disabled = false;
+    }
+
+});
+
+                document.getElementById('reg-gov').addEventListener('change', (e) => {
+                    document.getElementById('city-field').style.display = e.target.value !== "" ? 'flex' : 'none';
+                });
+
+                document.getElementById('reg-pass').addEventListener('input', (e) => {
+                    e.target.value = e.target.value.replace(/[\u0600-\u06FF]/g, "");
+                });
+            }
+
+            bindEvents() {
+
+                const mobileBtn = document.getElementById("mobile-menu-btn");
+
+                if (mobileBtn) {
+
+                    mobileBtn.addEventListener("click", () => {
+
+                        const sidebar = document.querySelector(".honda-sidebar");
+
+                        sidebar.classList.toggle("open");
+
+                        mobileBtn.innerHTML =
+                            sidebar.classList.contains("open") ? "✕" : "☰";
+
+                    });
+
+                }
+
+                this.dom.navItems.forEach(item => {
+
+                    item.addEventListener("click", (e) => {
+
+                        this.switchPage(e.currentTarget);
+
+                        if (window.innerWidth <= 768) {
+
+                            const sidebar = document.querySelector(".honda-sidebar");
+
+                            sidebar.classList.remove("open");
+
+                            if (mobileBtn) {
+                                mobileBtn.innerHTML = "☰";
+                            }
+
+                        }
+
+                    });
+ 
+                });
+              
+
+                this.dom.invImei.addEventListener("input", (e) => {
+                    e.target.value = e.target.value.replace(/[^0-9]/g, "");
+                });
+
+                this.dom.btnAddInv.addEventListener('click', () => this.handleNewInventory());
+                this.dom.btnAddMaint.addEventListener('click', () => this.handleNewMaintenance());
+                this.dom.searchInput.addEventListener('input', () => this.handleSearch());
+
+
+
+                this.dom.btnAddExpense.addEventListener("click", () => {
+                    this.handleNewExpense();
+                });
+
+               
+
+document.getElementById("sale-payment").addEventListener("change", (e) => {
+
+    const box = document.getElementById("payment-reference-box");
+    const input = document.getElementById("payment-reference");
+
+    switch (e.target.value) {
+
+        case "فودافون كاش":
+            box.style.display = "block";
+            input.placeholder = "رقم المحول منه";
+            break;
+
+        case "انستا باي":
+            box.style.display = "block";
+            input.placeholder = "رقم أو ID التحويل";
+            break;
+
+        case "تحويل بنكي":
+            box.style.display = "block";
+            input.placeholder = "رقم العملية البنكية";
+            break;
+
+        default:
+            box.style.display = "none";
+            input.value = "";
+    }
+
+});
+                    
+
+                document.getElementById("btn-close-sale")
+                    .addEventListener("click", () => {
+                        this.closeSaleModal();
+                    });
+                    document.getElementById("btn-confirm-sale")
+.addEventListener("click", () => {
+    this.confirmSale();
+});
+
+
+
+
+
+document
+.getElementById("btn-print-invoice")
+.addEventListener("click", () => {
+
+    const inv = this.lastInvoice;
+
+    const win = window.open("", "", "width=900,height=900");
+
+    win.document.write(`
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+
+<meta charset="UTF-8">
+
+<title></title>
+
+<style>
+
+@page{
+    size:A4;
+    margin:15mm;
+}
+
+body{
+
+    font-family:Cairo,sans-serif;
+    direction:rtl;
+    background:#fff;
+    color:#000;
+    margin:0;
+    padding:0;
+
+}
+
+.invoice{
+
+    max-width:750px;
+    margin:auto;
+
+}
+
+.header{
+
+    text-align:center;
+    border-bottom:2px solid #000;
+    padding-bottom:18px;
+    margin-bottom:25px;
+
+}
+
+.header h1{
+
+    margin:0;
+    font-size:34px;
+
+}
+
+.header h2{
+
+    margin:10px 0 0;
+    font-size:22px;
+
+}
+
+table{
+
+    width:100%;
+    border-collapse:collapse;
+
+}
+
+td{
+
+    border:1px solid #000;
+    padding:12px;
+    font-size:17px;
+
+}
+
+td:first-child{
+
+    font-weight:bold;
+    width:35%;
+    background:#f3f3f3;
+
+}
+
+.footer{
+
+    margin-top:35px;
+    text-align:center;
+    font-size:15px;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="invoice">
+
+<div class="header">
+
+<h1>${inv.storeName}</h1>
+
+<h2>فاتورة بيع</h2>
+
+</div>
+
+<table>
+
+<tr>
+
+<td>الجهاز</td>
+
+<td>${inv.item.name}</td>
+
+</tr>
+
+<tr>
+
+<td>الكود</td>
+
+<td>${inv.item.code}</td>
+
+</tr>
+
+<tr>
+
+<td>IMEI</td>
+
+<td>${inv.item.imei}</td>
+
+</tr>
+
+<tr>
+
+<td>العميل</td>
+
+<td>${inv.client}</td>
+
+</tr>
+
+<tr>
+
+<td>الهاتف</td>
+
+<td>${inv.phone}</td>
+
+</tr>
+
+<tr>
+
+<td>السعر</td>
+
+<td>${inv.item.price.toLocaleString()} ج.م</td>
+
+</tr>
+
+<tr>
+
+<td>طريقة الدفع</td>
+
+<td>${inv.payment}</td>
+
+</tr>
+
+${inv.paymentReference ? `
+<tr>
+
+<td>رقم العملية</td>
+
+<td>${inv.paymentReference}</td>
+
+</tr>
+` : ""}
+
+${inv.item.warrantyDays > 0 ? `
+<tr>
+
+<td>مدة الضمان</td>
+
+<td>${inv.item.warrantyDays} يوم</td>
+
+</tr>
+
+<tr>
+
+<td>ينتهي الضمان</td>
+
+<td>${new Date(inv.warrantyEnd).toLocaleDateString("ar-EG")}</td>
+
+</tr>
+` : ""}
+
+${inv.note ? `
+<tr>
+
+<td>ملاحظات</td>
+
+<td>${inv.note}</td>
+
+</tr>
+` : ""}
+
+</table>
+
+<div class="footer">
+
+شكراً لتعاملكم معنا ❤️
+
+</div>
+
+</div>
+
+<script>
+
+window.onload = function(){
+
+    window.print();
+
+    window.onafterprint = function(){
+
+        window.close();
+
+    };
+
+}
+
+<\/script>
+
+</body>
+
+</html>
+`);
+
+    win.document.close();
+
+});
+
+
+
+
+document
+.getElementById("btn-close-invoice")
+.addEventListener("click", () => {
+
+    document.getElementById("invoice-modal").style.display =
+        "none";
+
+});
+document.getElementById("btn-close-delete")
+.addEventListener("click", () => {
+
+    document.getElementById("delete-modal").style.display = "none";
+
+});
+
+document.getElementById("btn-confirm-delete")
+.addEventListener("click", () => {
+
+   switch (this.deleteType) {
+
+    case "inventory":
+        this.confirmDeleteInv();
+        break;
+
+    case "expense":
+        this.confirmDeleteExpense();
+        break;
+
+    case "maintenance":
+        this.confirmDeleteMaintenance();
+        break;
+
+}
+
+});
+
+
+
+                document.getElementById('btn-logout').addEventListener('click', async () => {
+
+                    try {
+
+                        await this.saveData();
+                        azkarManager.stop();
+                        if (this.unsubscribeUserWatcher) {
+    this.unsubscribeUserWatcher();
+    this.unsubscribeUserWatcher = null;
+}
+                        await window.firebase.signOut(window.firebase.auth);
+
+                        this.currentUID = null;
+
+                        document.getElementById('auth-section').style.display = 'flex';
+
+                        localStorage.setItem("lastPage", "home-page");
+
+
+                    } catch (error) {
+
+                       
+
+                        this.notify("حدث خطأ أثناء تسجيل الخروج", "danger");
+
+                    }
+
+                });
+
+
+
+document.getElementById('btn-mobile-logout').addEventListener('click', async () => {
+
+    try {
+
+        await this.saveData();
+        azkarManager.stop();
+        if (this.unsubscribeUserWatcher) {
+    this.unsubscribeUserWatcher();
+    this.unsubscribeUserWatcher = null;
+}
+        await window.firebase.signOut(window.firebase.auth);
+
+        this.currentUID = null;
+
+        document.getElementById('auth-section').style.display = 'flex';
+
+        localStorage.setItem("lastPage", "home-page");
+
+    } catch (error) {
+
+       
+
+        this.notify("حدث خطأ أثناء تسجيل الخروج", "danger");
+
+    }
+
+});
+
+
+
+
+           
+
+                document.getElementById('btn-factory-reset').addEventListener('click', async () => {
+                   const passInput =
+document.getElementById("factory-reset-password").value;
+
+if (passInput.trim() === "") {
+    this.notify("أكد كلمة المرور أولاً", "danger");
+    return;
+}
+
+const user = window.firebase.auth.currentUser;
+
+try {
+
+    const credential =
+        window.firebase.EmailAuthProvider.credential(
+            user.email,
+            passInput
+        );
+
+    await window.firebase.reauthenticateWithCredential(
+        user,
+        credential
+    );
+
+} catch {
+
+    this.notify(
+        "كلمة المرور غير صحيحة",
+        "danger"
+    );
+
+    return;
+}
+
+
+document.getElementById("factory-reset-modal").style.display = "flex";
+
+
+});
+document.getElementById("btn-confirm-reset").addEventListener("click", async () => {
+
+    document.getElementById("factory-reset-modal").style.display = "none";
+
+    this.data.inventory = [];
+    this.data.maintenance = [];
+    this.data.sales = [];
+    this.data.expenses = [];
+    this.data.customers = [];
+    this.data.logs = [];
+
+    await this.saveData();
+if (this.unsubscribeUserWatcher) {
+    this.unsubscribeUserWatcher();
+    this.unsubscribeUserWatcher = null;
+}
+    await window.firebase.signOut(window.firebase.auth);
+
+    this.notify(
+        "تم تنفيذ ضبط المصنع بنجاح، سيتم إعادة تحميل الصفحة",
+        "success"
+    );
+
+    setTimeout(() => {
+        window.location.reload();
+    }, 1500);
+
+});
+
+document.getElementById("btn-cancel-reset").addEventListener("click", () => {
+    document.getElementById("factory-reset-modal").style.display = "none";
+});
+
+
+
+
+
+// زر الدعم
+const supportBtn = document.getElementById("support-btn");
+
+if (supportBtn) {
+    supportBtn.addEventListener("click", () => {
+        document.getElementById("support-modal").classList.add("show");
+    });
+}
+
+// زر الإلغاء
+document.getElementById("close-support-btn").addEventListener("click", () => {
+    document.getElementById("support-modal").classList.remove("show");
+});
+
+// فتح واتساب
+document.getElementById("support-whatsapp-btn").addEventListener("click", () => {
+    window.open("https://wa.me/201111248721", "_blank");
+});
+
+// إغلاق عند الضغط خارج النافذة
+document.getElementById("support-modal").addEventListener("click", (e) => {
+    if (e.target.id === "support-modal") {
+        document.getElementById("support-modal").classList.remove("show");
+    }
+});
+
+
+
+
+
+document.getElementById("btn-save-price").addEventListener("click", () => {
+
+    if (hondaApp.currentMaintenanceEditIndex != null) {
+
+        hondaApp.saveEditedMaintenance();
+
+    } else if (hondaApp.currentExpenseId != null) {
+
+        hondaApp.saveEditedExpense();
+
+    } else {
+
+        hondaApp.saveEditedPrice();
+
+    }
+
+});
+
+document.getElementById("btn-close-price").addEventListener("click", () => {
+
+    document.getElementById("edit-price-modal").style.display = "none";
+
+    hondaApp.currentEditIndex = null;
+    hondaApp.currentMaintenanceEditIndex = null;
+    hondaApp.currentExpenseId = null;
+
+});
+
+            }
+
+
+
+
+
+           async checkAuthStatus() {
+
+    const user = window.firebase.auth.currentUser;
+
+    if (!user) {
+
+        document.getElementById("auth-section").style.display = "flex";
+
+        return;
+    }
+
+    document.getElementById("auth-section").style.display = "none";
+
+   document.getElementById("sidebar-app-name").innerText =
+    this.data.currentUser?.storeName || "Honda System";
+
+document.getElementById("sidebar-app-sub").innerText =
+    `المسؤول: ${this.data.currentUser?.name || ""}`;
+
+    
+
+        document.getElementById("btn-close-reset").addEventListener("click", () => {
+
+    document.getElementById("factory-reset-modal").style.display = "none";
+
+});
+}
+
+        
+
+     
+
+                switchPage(target) {
+
+                    if (!target) return;
+
+                    const pageId = target.getAttribute("data-page");
+
+                    if (!pageId) return;
+
+                    this.dom.navItems.forEach(n => n.classList.remove("active"));
+                    this.dom.pages.forEach(p => p.classList.remove("active"));
+
+                    target.classList.add("active");
+                    document.getElementById(pageId).classList.add("active");
+                    const scroller = document.querySelector(".content-scroller");
+                    if (scroller) {
+                        scroller.scrollTop = 0;
+                    }
+
+                  document.getElementById("active-title").textContent =
+    target.textContent.trim();
+
+                    localStorage.setItem("lastPage", pageId);
+                    if (window.innerWidth <= 768) {
+
+                        document
+                            .querySelector(".honda-sidebar")
+                            .classList.remove("open");
+
+                    }
+
+                }
+                getFormattedDate() {
+                    const days = ['الأحد', 'الإثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
+                    const now = new Date();
+                    return `${days[now.getDay()]} ${now.toLocaleDateString('ar-EG')}`;
+                }
+
+           async handleNewInventory() {
+            if (!this.canEdit()) return;
+                    const name = this.dom.invName.value.trim();
+                    const imei = this.dom.invImei.value.trim();
+                    // التأكد من عدم تكرار السيريال
+const imeiExists = this.data.inventory.some(item =>
+    item.imei.trim() === imei
+);
+
+if (imeiExists) {
+
+    this.notify(
+        "هذا السريال موجود بالفعل، لا يمكن إضافة نفس الجهاز مرتين.",
+        "danger"
+    );
+
+    return;
+}
+                    const price = parseFloat(this.dom.invPrice.value);
+                    const costPrice = parseFloat(this.dom.invCostPrice.value) || 0;
+
+                    if (/^\d+$/.test(name)) {
+                        this.notify("خطأ: اسم الجهاز يجب أن يتضمن حروفاً إنجليزية ولا يقبل أرقام فقط!", "danger");
+                        return;
+                    }
+                    if (!name || imei.length !== 15 || isNaN(price)) {
+                        this.notify("خطأ: يرجى إدخال البيانات كاملة وتأكيد السريال من 15 رقم", "danger");
+                        return;
+                    }
+
+                    let code;
+                    do {
+                        code = Math.floor(1000 + Math.random() * 9000).toString();
+                    } while (this.data.inventory.some(item => item.code === code));
+ 
+const warrantyDays = parseInt(this.dom.invWarranty.value);
+                    this.data.inventory.push({
+                        id: Date.now(),
+                        code,
+                        name,
+                        imei,
+                        price,
+                        costPrice,
+                        status: this.dom.invStatus.value,
+                        saleStatus: "متاح",
+                        date: this.getFormattedDate(),
+                        warrantyDays,
+                        timestamp: new Date().getTime()
+                    });
+
+                    this.renderInventory();
+                    this.addLog("في العرض", `إضافة جهاز [${name}] بالسريال [${imei}] بسعر [${price} ج.م] والكود المميز [${code}]`);
+                    await this.saveData();
+                    this.renderAll();
+                    this.notify(`تم إدراج الجهاز بالمعرض بنجاح، كود الصنف: ${code}`);
+                    this.clearInvInputs();
+                }
+
+           async handleNewMaintenance() {
+            if (!this.canEdit()) return;
+                    const client = this.dom.mClient.value.trim();
+                    const device = this.dom.mDevice.value.trim();
+                    const fault = this.dom.mFault.value.trim();
+                    const cost = parseFloat(this.dom.mCost.value);
+                    const partCost = parseFloat(this.dom.mPartCost.value) || 0;
+
+                    if (/^\d+$/.test(device)) {
+                        this.notify("خطأ: حقل الجهاز يجب أن يحتوي على حروف إنجليزية تعبر عن الموديل!", "danger");
+                        return;
+                    }
+                    if (client && device && !isNaN(cost)) {
+                     let maintenanceCode;
+
+do {
+    maintenanceCode = Math.floor(10000 + Math.random() * 90000).toString();
+} while (this.data.maintenance.some(item => item.code === maintenanceCode));
+
+this.data.maintenance.push({
+    id: Date.now(),
+    code: maintenanceCode,
+
+    client,
+    device,
+    fault: fault || "غير محدد",
+    cost,
+    partCost,
+    status: "قيد الإصلاح",
+    timestamp: Date.now()
+});
+
+
+                        this.addLog("صيانة", `استلام جهاز صيانة [${device}] من العميل [${client}]، العطل: [${fault}] وبقيمة [${cost} ج.م]`);
+                        await this.saveData();
+                        this.renderAll();
+                        this.notify("تم قيد طلب الصيانة بالورشة بنجاح");
+                        this.clearMaintInputs();
+                    } else {
+                        this.notify("خطأ: يرجى ملء البيانات والأسعار المطلوبة بدقة", "danger");
+                    }
+                }
+
+                addLog(type, detail, extra = {}) {
+                    const adminName = window.firebase.auth.currentUser ? this.data.currentUser.name : "Honda Admin";
+                    this.data.logs.unshift({
+    dateFull: this.getFormattedDate(),
+    time: new Date().toLocaleTimeString("ar-EG"),
+    type,
+    detail,
+    user: adminName,
+
+    ...extra
+});
+                }
+
+                renderAll() {
+                    if (!this.currentUID) return;
+                    this.renderStats();
+                    this.renderInventory();
+                    this.renderMaintenance();
+                    this.renderLogs();
+                    this.renderHistory();
+                    this.renderFinance();
+                    this.renderExpenses();
+                }
+
+                renderStats() {
+                    const activeInvCount = this.data.inventory.filter(i => i.saleStatus === "متاح").length;
+                    this.dom.statInv.innerText = activeInvCount;
+                    this.dom.statMaint.innerText = this.data.maintenance.filter(m => m.status === "قيد الإصلاح").length;
+
+                   const soldItemsRevenue = this.data.sales
+    .reduce((sum, s) => sum + s.salePrice, 0);
+                    const maintRevenue = this.data.maintenance.filter(m => m.status === "تم التصليح").reduce((sum, m) => sum + m.cost, 0);
+                    this.dom.statRevenue.innerText = (soldItemsRevenue + maintRevenue).toLocaleString() + " ج.م";
+
+                  const salesProfit =
+    this.data.sales
+        .reduce((sum, s) => sum + s.profit, 0);
+
+const maintProfit =
+    this.data.maintenance
+        .filter(m => m.status === "تم التصليح")
+        .reduce((sum, m) => sum + (m.cost - m.partCost), 0);
+
+const expensesTotal =
+    this.data.expenses.reduce((sum, e) => sum + e.amount, 0);
+
+const netProfit =
+    salesProfit + maintProfit - expensesTotal;
+
+this.dom.statProfit.innerText =
+    netProfit.toLocaleString() + " ج.م";
+
+                  const today = new Date();
+
+this.dom.statSalesToday.innerText =
+    this.data.sales.filter(s => {
+        const d = new Date(s.timestamp);
+
+        return d.getDate() === today.getDate() &&
+               d.getMonth() === today.getMonth() &&
+               d.getFullYear() === today.getFullYear();
+    }).length;
+                }
+
+               
+
+               
+
+               renderLogs() {
+
+    if (!this.dom.logsTable) return;
+
+    const mobileCards = document.getElementById("home-logs-mobile-cards");
+    if (mobileCards) mobileCards.innerHTML = "";
+
+    const filteredLogs = this.data.logs
+        .filter(l => l.type !== "تعديل سعر")
+        .slice(0, 8);
+
+    this.dom.logsTable.innerHTML = filteredLogs.map(l => {
+
+        // ===== Mobile Card =====
+        if (mobileCards) {
+
+            const card = document.createElement("div");
+            card.className = "expense-card";
+
+            card.innerHTML = `
+                <p>📅 <strong>التاريخ:</strong> ${l.dateFull}</p>
+                <p>🕒 <strong>الوقت:</strong> ${l.time}</p>
+
+                <p>
+                    🏷️ <strong>العملية:</strong>
+                    <span style="
+                        background:var(--honda-accent);
+                        color:#fff;
+                        padding:4px 10px;
+                        border-radius:8px;
+                        font-weight:bold;">
+                        ${l.type}
+                    </span>
+                </p>
+
+                <p>📝 <strong>التفاصيل:</strong> ${l.detail}</p>
+
+                <p>👤 <strong>المسؤول:</strong> ${l.user}</p>
+            `;
+
+            mobileCards.appendChild(card);
+        }
+
+        // ===== Desktop Table =====
+        return `
+            <tr>
+                <td>${l.dateFull} | ${l.time}</td>
+
+                <td>
+                    <span style="
+                        background:var(--honda-accent);
+                        color:white;
+                        padding:4px 8px;
+                        border-radius:6px;
+                        font-weight:700;
+                        font-size:12px;">
+                        ${l.type}
+                    </span>
+                </td>
+
+                <td>${l.detail}</td>
+
+                <td>
+                    <b style="color:var(--honda-accent)">
+                        ${l.user}
+                    </b>
+                </td>
+            </tr>
+        `;
+
+    }).join("");
+
+}
+
+               renderHistory() {
+    if (!this.dom.historyTable) return;
+
+    let desktopHTML = "";
+    let mobileHTML = "";
+
+    this.data.logs.forEach(l => {
+
+        desktopHTML += `
+        <tr>
+            <td>${l.dateFull} | ${l.time}</td>
+
+            <td>
+                <span style="background:#64748b;color:#fff;padding:4px 8px;border-radius:6px;font-weight:700;">
+                    ${l.type}
+                </span>
+            </td>
+
+            <td>
+                <b>${l.detail}</b>
+
+                ${
+                    l.type === "بيع"
+                    ? `
+                        <br><br>
+                        👤 <b>العميل:</b> ${l.client}
+                        <br>
+                        📞 <b>الهاتف:</b> ${l.phone}
+                        <br>
+                        💳 <b>الدفع:</b> ${l.payment}
+
+                        ${
+                            l.paymentReference
+                            ? `<br>🔢 <b>رقم العملية:</b> ${l.paymentReference}`
+                            : ""
+                        }
+
+                        ${
+                            l.note
+                            ? `<br>📝 <b>الملاحظات:</b> ${l.note}`
+                            : ""
+                        }
+
+
+                        <br>
+
+<b style="color:#22c55e;">
+📈 المكسب:
+</b>
+
+<span style="color:#22c55e;font-weight:bold;">
+${(l.profit || 0).toLocaleString()} ج.م
+</span>
+
+
+                        ${
+                            l.warrantyDays > 0
+                            ? `
+                            <br>
+                            🛡️ <b>الضمان:</b> ${l.warrantyDays} يوم
+                            <br>
+                            📅 <b>ينتهي:</b> ${new Date(l.warrantyEnd).toLocaleDateString("ar-EG")}
+                            `
+                            : ""
+                        }
+                    `
+                    : ""
+                }
+            </td>
+
+            <td>${l.user}</td>
+        </tr>
+        `;
+
+        mobileHTML += `
+        <div class="expense-card">
+            <p><strong>📅 التاريخ:</strong> ${l.dateFull}</p>
+            <p><strong>🕒 الوقت:</strong> ${l.time}</p>
+            <p><strong>📂 العملية:</strong> ${l.type}</p>
+            <p><strong>📋 التفاصيل:</strong> ${l.detail}</p>
+
+            ${
+                l.type === "بيع"
+                ? `
+                    <hr>
+
+                    <p><strong>👤 العميل:</strong> ${l.client}</p>
+                    <p><strong>📞 الهاتف:</strong> ${l.phone}</p>
+                    <p><strong>💳 الدفع:</strong> ${l.payment}</p>
+
+                    ${
+                        l.paymentReference
+                        ? `<p><strong>🔢 رقم العملية:</strong> ${l.paymentReference}</p>`
+                        : ""
+                    }
+<br>
+<b style="color:#22c55e;">📈 المكسب:</b>
+${(l.profit || 0).toLocaleString()} ج.م
+                    ${
+                        l.note
+                        ? `<p><strong>📝 ملاحظات:</strong> ${l.note}</p>`
+                        : ""
+                    }
+
+                    ${
+                        l.warrantyDays > 0
+                        ? `
+                        <p><strong>🛡️ الضمان:</strong> ${l.warrantyDays} يوم</p>
+                        <p><strong>📅 ينتهي:</strong> ${new Date(l.warrantyEnd).toLocaleDateString("ar-EG")}</p>
+                        `
+                        : ""
+                    }
+                `
+                : ""
+            }
+
+            <p><strong>👨‍💼 المسؤول:</strong> ${l.user}</p>
+        </div>
+        `;
+    });
+
+    this.dom.historyTable.innerHTML = desktopHTML;
+
+    document.getElementById("history-mobile-cards").innerHTML =
+        mobileHTML ||
+        `<div class="expense-card">لا يوجد سجل عمليات.</div>`;
+}
+
+                renderFinance() {
+                    if (!this.dom.finInvValue) return;
+                    // حساب قيمة البضاعة الحالية المعروضة بالمخزن بشكل دقيق ومجرب
+                    const invValue = this.data.inventory.filter(i => i.saleStatus === "متاح").reduce((sum, i) => sum + i.price, 0);
+                  const salesProfit = this.data.sales
+    .reduce((sum, s) => sum + s.profit, 0);
+                    const maintProfit = this.data.maintenance.filter(m => m.status === "تم التصليح").reduce((sum, m) => sum + (m.cost - m.partCost), 0);
+
+const now = new Date();
+
+const monthSalesProfit = this.data.sales
+    .filter(s => {
+const d = new Date(s.timestamp);        return d.getMonth() === now.getMonth() &&
+               d.getFullYear() === now.getFullYear();
+    })
+    .reduce((sum, s) => sum + s.profit, 0);
+
+const monthMaintProfit = this.data.maintenance
+    .filter(m => {
+        const d =new Date(m.timestamp)
+        return m.status === "تم التصليح" &&
+               d.getMonth() === now.getMonth() &&
+               d.getFullYear() === now.getFullYear();
+    })
+    .reduce((sum, m) => sum + (m.cost - m.partCost), 0);
+
+const monthExpenses = this.data.expenses
+    .filter(e => {
+        const d = new Date(e.timestamp);
+
+        return d.getMonth() === now.getMonth() &&
+               d.getFullYear() === now.getFullYear();
+    })
+    .reduce((sum, e) => sum + e.amount, 0);
+
+const monthProfit =
+    monthSalesProfit +
+    monthMaintProfit -
+    monthExpenses;
+
+                    this.dom.finInvValue.innerText = invValue.toLocaleString() + " ج.م";
+                    this.dom.finMaintProfit.innerText = maintProfit.toLocaleString() + " ج.م";
+                    this.dom.finMonthProfit.innerText =
+    monthProfit.toLocaleString() + " ج.م";
+                }
+
+                handleSearch() {
+                    const query = this.dom.searchInput.value.trim().toLowerCase();
+                if (!query) {
+
+    this.dom.searchResults.innerHTML = `
+    <tr>
+        <td colspan="5" style="color:#64748b;">
+            يرجى كتابة أي كلمة مفتاحية للبحث الفوري عن الأجهزة...
+        </td>
+    </tr>
+    `;
+
+    document.getElementById("search-mobile-cards").innerHTML = `
+        <div class="expense-card">
+            يرجى كتابة أي كلمة مفتاحية للبحث...
+        </div>
+    `;
+
+    return;
+}
+                    let resultsHTML = "";
+                    let mobileHTML = "";
+                    this.data.inventory.forEach(i => {
+              if (
+    (i.code || "").toLowerCase().includes(query) ||
+    (i.name || "").toLowerCase().includes(query) ||
+    (i.imei || "").toLowerCase().includes(query) ||
+    (i.client || "").toLowerCase().includes(query) ||
+    (i.phone || "").toLowerCase().includes(query) ||
+    (i.payment || "").toLowerCase().includes(query) ||
+    (i.note || "").toLowerCase().includes(query)
+) {
+                            resultsHTML += `
+                            <tr>
+                                <td><span style="color:var(--honda-accent); font-weight:700;">جهاز عرض</span></td>
+                                <td><b>${i.code}</b></td>
+                               
+
+<td>
+
+<b>📱 الجهاز:</b> ${i.name}
+
+<br>
+
+<b>🔑 IMEI:</b> ${i.imei}
+${
+i.warrantyDays > 0
+? `
+<br>
+
+<b>🛡️ الضمان:</b>
+${i.warrantyDays} يوم
+
+${
+i.warrantyEnd
+? `
+<br>
+
+<b>📅 ينتهي:</b>
+
+${new Date(i.warrantyEnd).toLocaleDateString("ar-EG")}
+`
+: ""
+}
+`
+: ""
+}
+
+${
+i.saleStatus === "مباع"
+?`
+
+<br><br>
+
+<b>👤 العميل:</b> ${i.client || "-"}
+
+<br>
+
+<b>📞 الهاتف:</b> ${i.phone || "-"}
+
+<br>
+
+<b>💳 طريقة الدفع:</b> ${i.payment || "-"}
+
+<br>
+
+<b>💰 السعر:</b> ${i.price} ج.م
+
+<br>
+
+<b style="color:#16a34a;">
+📈 المكسب:
+</b>
+
+<span style="color:#16a34a;font-weight:bold;">
+${(
+    i.costPrice > 0
+        ? i.price - i.costPrice
+        : 0
+).toLocaleString()} ج.م
+</span>
+
+${
+i.note
+?`
+
+<br>
+
+<b>📝 الملاحظات:</b> ${i.note}
+
+`
+:""
+}
+
+
+
+`
+:""
+}
+
+</td>
+
+
+                                <td>${i.price} ج.م</td>
+                                <td><span style="color:var(--honda-success)">${i.saleStatus}</span></td>
+                            </tr>
+                        `;
+
+
+                           mobileHTML += `
+<div class="expense-card">
+    <p><strong>📦 النوع:</strong> جهاز عرض</p>
+    <p><strong>🏷️ الكود:</strong> ${i.code}</p>
+    <p><strong>📱 الجهاز:</strong> ${i.name}</p>
+    <p><strong>🔢 IMEI:</strong> ${i.imei}</p>
+    <p><strong>💰 السعر:</strong> ${i.price} ج.م</p>
+    ${
+i.saleStatus === "مباع"
+? `
+<p>
+<strong>📈 المكسب:</strong>
+
+<span style="color:#16a34a;font-weight:bold;">
+${(
+    i.costPrice > 0
+        ? i.price - i.costPrice
+        : 0
+).toLocaleString()} ج.م
+</span>
+</p>
+`
+: ""
+}
+    <p><strong>📌 الحالة:</strong> ${i.saleStatus}</p>
+    <p><strong>🛡️ الضمان:</strong> ${
+    i.warrantyDays > 0
+        ? i.warrantyDays + " يوم"
+        : "بدون ضمان"
+}</p>
+
+    ${
+        i.saleStatus === "مباع"
+        ? `
+        <hr>
+        <p><strong>👤 العميل:</strong> ${i.client || "-"}</p>
+        <p><strong>📞 الهاتف:</strong> ${i.phone || "-"}</p>
+        <p><strong>💳 الدفع:</strong> ${i.payment || "-"}</p>
+        ${i.note ? `<p><strong>📝 ملاحظات:</strong> ${i.note}</p>` : ""}
+     
+
+${
+    i.warrantyEnd
+    ? `<p><strong>📅 ينتهي:</strong> ${new Date(i.warrantyEnd).toLocaleDateString("ar-EG")}</p>`
+    : ""
+}
+        `
+        : ""
+    }
+</div>
+`;
+                    
+                        }
+
+
+
+
+
+
+
+                     
+                    });
+
+                    this.data.maintenance.forEach(m => {
+                      if (
+    m.client.toLowerCase().includes(query) ||
+    m.device.toLowerCase().includes(query) ||
+    m.fault.toLowerCase().includes(query) ||
+    (m.code && m.code.toString().includes(query))
+)  {
+                            resultsHTML += `
+                            <tr>
+                               <td>
+    <span style="color:var(--honda-warning); font-weight:700;">
+      طلب صيانة
+    </span>
+</td>
+                               <td><b>#${m.code}</b></td>
+                                <td>العميل: ${m.client} | جهاز: ${m.device} (عطل: ${m.fault})</td>
+                                <td>${m.cost} ج.م</td>
+                                <td><span>${m.status}</span></td>
+                            </tr>
+                        `;
+                         mobileHTML += `
+<div class="expense-card">
+    <p><strong>🔧 النوع:</strong> طلب صيانة</p>
+    <p><strong>🏷️ الكود:</strong> #${m.code}</p>
+    <p><strong>👤 العميل:</strong> ${m.client}</p>
+    <p><strong>📱 الجهاز:</strong> ${m.device}</p>
+    <p><strong>⚠️ العطل:</strong> ${m.fault}</p>
+    <p><strong>💰 التكلفة:</strong> ${m.cost} ج.م</p>
+    <p><strong>📌 الحالة:</strong> ${m.status}</p>
+</div>
+`;
+                        }
+
+
+                       
+                    });
+this.dom.searchResults.innerHTML =
+resultsHTML ||
+`
+<tr>
+<td colspan="5" style="color:#ef4444;">
+عفواً، لا توجد نتائج مطابقة لبحثك الحالي!
+</td>
+</tr>
+`;
+
+document.getElementById("search-mobile-cards").innerHTML =
+mobileHTML ||
+`
+<div class="expense-card">
+لا توجد نتائج مطابقة.
+</div>
+`;
+                }
+
+          
+
+               
+
+               
+
+                startServices() {
+                    setInterval(() => {
+
+                        const day = this.getFormattedDate().split(" ")[0];
+                        const time = new Date().toLocaleTimeString("ar-EG");
+
+                        if (this.dom.clock) {
+                            this.dom.clock.innerText = `${day} ${time}`;
+                        }
+
+                        if (window.innerWidth <= 768) {
+
+                            const mobileDay = document.getElementById("mobile-day");
+                            const mobileTime = document.getElementById("mobile-time");
+
+                            if (mobileDay) mobileDay.innerText = day;
+                            if (mobileTime) mobileTime.innerText = time;
+
+                        }
+
+                    }, 1000);
+                }
+
+               notify(msg, type = "success") {
+
+
+    const box = document.getElementById("notification-box");
+
+    const toast = document.createElement("div");
+    toast.className = `toast toast-${type}`;
+
+    let icon = "✅";
+
+    switch (type) {
+        case "danger":
+            icon = "❌";
+            break;
+
+        case "warning":
+            icon = "⚠️";
+            break;
+
+        case "info":
+            icon = "ℹ️";
+            break;
+    }
+
+    toast.innerHTML = `
+        <span class="toast-icon">${icon}</span>
+        <span class="toast-text">${msg}</span>
+    `;
+
+    box.appendChild(toast);
+
+    setTimeout(() => {
+        toast.classList.add("hide");
+
+        setTimeout(() => {
+            toast.remove();
+        }, 300);
+
+    }, 4000);
+}
+
+                clearInvInputs() {
+                    this.dom.invName.value = ''; this.dom.invImei.value = ''; this.dom.invPrice.value = ''; this.dom.invCostPrice.value = '';
+                }
+                clearMaintInputs() {
+                    this.dom.mClient.value = ''; this.dom.mDevice.value = ''; this.dom.mCost.value = ''; this.dom.mFault.value = ''; this.dom.mPartCost.value = '0';
+                }
+
+                addExpense() {
+if (!this.canEdit()) return;
+                    const amount = parseFloat(this.dom.expenseAmount.value);
+
+                    const category = this.dom.expenseCategory.value;
+
+                    const note = this.dom.expenseNote.value.trim();
+
+                    if (!amount || amount <= 0) {
+                        this.notify("أدخل مبلغ صحيح", "danger");
+                        return;
+                    }
+
+                    this.data.expenses.push({
+                        amount,
+                        category,
+                        note,
+                       date: new Date().toLocaleString("ar-EG"),
+timestamp: Date.now()
+                    });
+
+                    this.addLog(
+                        "مصروف",
+                        `${category} - ${amount} ج.م - ${note}`
+                    );
+
+                    this.saveData();
+                    this.renderAll();
+
+                    this.dom.expenseAmount.value = "";
+                    this.dom.expenseNote.value = "";
+
+                    this.notify("تم إضافة المصروف بنجاح");
+
+                }
+              async handleNewExpense() {
+if (!this.canEdit()) return;
+                    const amount = parseFloat(this.dom.expenseAmount.value);
+                    const category = this.dom.expenseCategory.value;
+                    const note = this.dom.expenseNote.value.trim();
+
+                    if (!amount || amount <= 0) {
+                        this.notify("أدخل مبلغ صحيح", "danger");
+                        return;
+                    }
+
+                    const expense = {
+                        id: Date.now(),
+                        amount,
+                        category,
+                        note,
+                        date: new Date().toLocaleString("ar-EG"),
+timestamp: Date.now()
+                    };
+
+                  this.data.expenses.push(expense);
+
+// تسجيل العملية في السجل
+this.addLog(
+    "مصروف",
+    `تم إضافة مصروف (${category}) بقيمة ${amount} ج.م${note ? ` - ${note}` : ""}`
+);
+
+await this.saveData();
+
+this.renderAll();
+
+this.dom.expenseAmount.value = "";
+this.dom.expenseNote.value = "";
+
+this.notify("تم إضافة المصروف بنجاح");
+} 
+
+                 renderExpenses() {
+
+                    this.dom.expensesTable.innerHTML = "";
+                    const mobileCards = document.getElementById("expenses-mobile-cards");
+mobileCards.innerHTML = "";
+
+                    this.data.expenses.forEach(expense => {
+
+                        const row = document.createElement("tr");
+
+                       row.innerHTML = `
+    <td>${expense.date}</td>
+    <td>${expense.category}</td>
+    <td>${expense.amount} ج.م</td>
+    <td>${expense.note || "-"}</td>
+
+    <td>
+
+        <button
+            class="btn-action btn-edit"
+            onclick="hondaApp.editExpense(${expense.id})">
+
+            ✏️ تعديل
+
+        </button>
+
+        <button
+            class="btn-action btn-del"
+            onclick="hondaApp.deleteExpense(${expense.id})">
+
+          حذف
+        </button>
+
+    </td>
+`;
+
+                        this.dom.expensesTable.appendChild(row);
+                        const card = document.createElement("div");
+
+card.className = "expense-card";
+
+card.innerHTML = `
+<p>📅 <strong>التاريخ:</strong> ${expense.date}</p>
+
+<p>📂 <strong>النوع:</strong> ${expense.category}</p>
+
+<p>💰 <strong>المبلغ:</strong> ${expense.amount} ج.م</p>
+
+<p>📝 <strong>الملاحظات:</strong> ${expense.note || "-"}</p>
+
+<div class="expense-actions">
+
+<button
+class="btn-action btn-edit"
+onclick="hondaApp.editExpense(${expense.id})">
+✏️ تعديل
+</button>
+
+<button
+class="btn-action btn-del"
+onclick="hondaApp.deleteExpense(${expense.id})">
+حذف
+</button>
+
+</div>
+`;
+
+mobileCards.appendChild(card);
+
+                    });
+
+                }
+
+
+
+
+editExpense(id) {
+if (!this.canEdit()) return;
+    const expense =
+        this.data.expenses.find(e => e.id === id);
+
+    if (!expense) return;
+
+    this.currentExpenseId = id;
+
+    document.getElementById("new-price-input").value =
+        expense.amount;
+
+    document.getElementById("edit-price-modal").style.display =
+        "flex";
+
+}
+
+
+
+
+async saveEditedExpense() {
+if (!this.canEdit()) return;
+    const expense =
+        this.data.expenses.find(
+            e => e.id === this.currentExpenseId
+        );
+
+    if (!expense) return;
+
+    const value =
+        parseFloat(
+            document.getElementById("new-price-input").value
+        );
+
+    if (isNaN(value) || value <= 0) {
+
+        this.notify("أدخل مبلغ صحيح", "warning");
+
+        return;
+
+    }
+
+   const oldAmount = expense.amount;
+
+expense.amount = value;
+
+this.addLog(
+    "تعديل مصروف",
+    `تم تعديل المصروف من ${oldAmount} ج.م إلى ${value} ج.م`
+);
+
+    await this.saveData();
+
+    this.renderAll();
+
+    document.getElementById("edit-price-modal").style.display =
+        "none";
+
+        this.currentExpenseId = null;
+
+    this.notify("تم تعديل المصروف");
+
+}
+
+deleteExpense(id) {
+if (!this.canEdit()) return;
+    this.deleteType = "expense";
+
+    this.currentExpenseDeleteId = id;
+
+    document.getElementById("delete-modal").style.display = "flex";
+
+}
+
+async confirmDeleteExpense() {
+if (!this.canEdit()) return;
+    const index = this.data.expenses.findIndex(
+        e => e.id === this.currentExpenseDeleteId
+    );
+
+    if (index === -1) return;
+
+    const expense = this.data.expenses[index];
+
+    this.data.expenses.splice(index, 1);
+
+    this.addLog(
+        "حذف مصروف",
+        `تم حذف مصروف بقيمة ${expense.amount} ج.م`
+    );
+
+    await this.saveData();
+
+    this.renderAll();
+
+    document.getElementById("delete-modal").style.display = "none";
+
+    this.currentExpenseDeleteId = null;
+
+    this.deleteType = null;
+
+    this.notify("تم حذف المصروف بنجاح");
+
+}
+
+
+
+
+openInvoice() {
+
+    document.getElementById("invoice-modal").style.display =
+        "flex";
+
+}
+
+closeInvoice() {
+
+    document.getElementById("invoice-modal").style.display =
+        "none";
+
+}
+
+            }
+
+        
+
+ 
+
+
+    </script>
+<script type="module" src="js/firebase.js"></script>
+
+<script type="module" src="js/app.js"></script>
+
+<script type="module" src="js/auth.js"></script>
+
+    <div id="sale-modal" class="sale-modal">
+
+        <div class="sale-box">
+
+            <h2>بيع جهاز</h2>
+
+            <input id="sale-client" type="text" placeholder="اسم العميل">
+
+            <input id="sale-phone" type="text" placeholder="رقم العميل">
+
+            <input id="sale-price" type="number" placeholder="سعر البيع">
+
+            <select id="sale-payment">
+                <option value="">اختر طريقة الدفع</option>
+                <option>كاش</option>
+                <option>تحويل بنكي</option>
+                <option>فودافون كاش</option>
+                <option>انستا باي</option>
+            </select>
+
+            <div id="payment-reference-box" style="display:none;">
+                <input id="payment-reference" type="text" placeholder="رقم العملية">
+            </div>
+
+            <textarea id="sale-note" placeholder="ملاحظات"></textarea>
+            <div class="sale-actions">
+
+                <button id="btn-confirm-sale">
+                    إتمام البيع
+                </button>
+
+                <button id="btn-close-sale">
+                    إلغاء
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+
+<div id="edit-price-modal" class="sale-modal" style="display:none;">
+    <div class="sale-box">
+        <h2>✏️ تعديل السعر</h2>
+
+        <input
+            type="number"
+            id="new-price-input"
+            placeholder="أدخل السعر الجديد"
+        >
+
+        <div class="sale-actions">
+            <button id="btn-save-price">
+                حفظ
+            </button>
+
+            <button id="btn-close-price">
+                إلغاء
+            </button>
+        </div>
+    </div>
+</div>
+
+<div id="delete-modal" class="sale-modal" style="display:none;">
+    <div class="sale-box">
+
+        <h2>🗑 حذف الجهاز</h2>
+
+        <p style="margin:20px 0;text-align:center;">
+            هل أنت متأكد من حذف هذا الجهاز نهائياً؟
+        </p>
+
+        <div class="sale-actions">
+
+            <button id="btn-confirm-delete" class="btn-del">
+                حذف
+            </button>
+
+            <button id="btn-close-delete">
+                إلغاء
+            </button>
+
+        </div>
+
+    </div>
+</div>
+
+
+
+
+    <div id="azkar-toast" class="azkar-toast">
+        <span id="azkar-icon"></span>
+        <div id="azkar-text"></div>
+        <button id="azkar-close">×</button>
+        <div id="azkar-progress"></div>
+    </div>
+
+    <script src="js/azkar.js"></script>
+    <script src="js/azkar-manager.js"></script>
+
+   
+
+    <div id="invoice-modal" class="sale-modal" style="display:none;">
+
+    <div
+    class="sale-box"
+    id="invoice-print-area"
+   >
+
+        <h2 style="margin-bottom:20px;">
+            🧾 فاتورة البيع
+        </h2>
+
+        <div id="invoice-content">
+
+        </div>
+
+        <div class="sale-actions">
+
+            <button
+                class="btn btn-primary"
+                id="btn-print-invoice">
+
+                🖨️ طباعة
+            </button>
+
+            <button
+                class="btn btn-danger"
+                id="btn-close-invoice">
+
+                إغلاق
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+
+
+
+
+        <!-- Forgot Password Modal -->
+<div id="forgot-modal" class="modal-overlay" style="display:none;">
+    <div class="modal-box">
+
+        <h3 id="forgot-title">🔐 استعادة كلمة المرور</h3>
+
+        <p id="forgot-desc">أدخل البريد الإلكتروني المرتبط بحسابك</p>
+
+        <input
+            type="email"
+            id="forgot-email"
+            placeholder="example@email.com">
+
+        <div class="modal-actions">
+
+        <button id="btn-send-reset" class="btn btn-primary">
+    إرسال الرابط
+</button>
+
+<button id="btn-cancel-reset" class="btn btn-secondary">
+    إلغاء
+</button>
+
+        </div>
+
+    </div>
+</div>
+
+
+
+
+
+
+
+<div id="support-modal" class="support-modal">
+    <div class="support-box">
+        <h3>💬 الدعم الفني</h3>
+
+        <p>
+            إذا واجهت أي مشكلة أو لديك استفسار، يمكنك التواصل معنا مباشرة عبر واتساب.
+        </p>
+
+        <div class="support-buttons">
+            <button id="support-whatsapp-btn" class="btn btn-success">
+                التواصل عبر واتساب
+            </button>
+
+            <button id="close-support-btn" class="btn btn-secondary">
+                إلغاء
+            </button>
+        </div>
+    </div>
+</div>
+
+
+
+
+
+
+<div id="factory-reset-modal" class="sale-modal" style="display:none;">
+    <div class="sale-box">
+
+        <h2 style="color:#ef4444;">🗑️ ضبط المصنع</h2>
+
+        <p style="text-align:center;line-height:2;color:#ddd;">
+            سيتم حذف جميع:
+            <br>• الأجهزة
+            <br>• المبيعات
+            <br>• الصيانة
+            <br>• المصروفات
+            <br>• سجل العمليات
+            <br><br>
+            <span style="color:#22c55e;">
+                لن يتم حذف حسابك.
+            </span>
+            <br><br>
+            هل أنت متأكد؟
+        </p>
+
+        <div class="sale-actions">
+            <button id="btn-confirm-reset" class="btn-del">
+                🗑 تنفيذ ضبط المصنع
+            </button>
+
+            <button id="btn-close-reset">
+                إلغاء
+            </button>
+        </div>
+
+    </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+
+<script type="module" src="js/security.js"></script>
+</body>
+
+</html>
